@@ -162,6 +162,14 @@ function formatarHora(v){
   const m=String(v).match(/^(\d{1,2}):(\d{2})/);
   return m?m[1].padStart(2,'0')+':'+m[2]:String(v);
 }
+function limparObservacoesPublicas(obs){
+  const linhas=String(obs||'').split('\n');
+  while(linhas.length && /^(?:COMO SOUBE:\s*.*|INDICAÇÃO:\s*.*)$/i.test(linhas[0].trim())){
+    linhas.shift();
+    while(linhas.length && linhas[0].trim()==='') linhas.shift();
+  }
+  return linhas.join('\n').trim();
+}
 
 const oficiais={
 'Las Vegas é Aqui':{
@@ -238,7 +246,8 @@ function preencherPagina(data){
     ['Local',data.local||'A combinar']
   ];
   document.getElementById('dados').innerHTML=dados.map(([k,v])=>`<div class="bg-zinc-900 p-3 rounded-xl"><span class="block text-[10px] text-zinc-500 uppercase">${escapeHtml(k)}</span><span class="font-semibold">${escapeHtml(v||'Não informado')}</span></div>`).join('');
-  if(data.observacoes){document.getElementById('obs').textContent=data.observacoes;document.getElementById('obsBox').classList.remove('hidden')}
+  const obsLimpa=limparObservacoesPublicas(data.observacoes);
+  if(obsLimpa){document.getElementById('obs').textContent=obsLimpa;document.getElementById('obsBox').classList.remove('hidden')}
   let shows=data.shows||[];
   if(typeof shows==='string'){try{shows=JSON.parse(shows)}catch{shows=[]}}
   if(!Array.isArray(shows)||!shows.length)shows=[{nome:'Las Vegas é Aqui',preco:oficiais['Las Vegas é Aqui'].preco}];
