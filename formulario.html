@@ -31,8 +31,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#050507;color:#f4f4f5
 <div><label for="form_tipo" class="text-xs text-zinc-400 block mb-1">Tipo de Festa</label><input maxlength="120" id="form_tipo" class="w-full p-3 bg-zinc-950 border border-zinc-700 rounded-xl text-sm uppercase" placeholder="EX: CASAMENTO"></div>
 </div>
 <div><label for="form_local" class="text-xs text-zinc-400 block mb-1">Local / Cidade</label><input maxlength="200" id="form_local" class="w-full p-3 bg-zinc-950 border border-zinc-700 rounded-xl text-sm uppercase" placeholder="EX: ESPAÇO MEET - BH"></div>
-
-<!-- NOVO CAMPO: COMO SOUBE DE JACK ILUSIONISTA -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label for="form_origem" class="text-xs text-zinc-400 block mb-1">Como soube de Jack Ilusionista?</label>
@@ -50,7 +48,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#050507;color:#f4f4f5
 <input maxlength="150" id="form_indicacao" class="w-full p-3 bg-zinc-950 border border-zinc-700 rounded-xl text-white text-sm uppercase" placeholder="EX: NOME DE QUEM INDICOU">
 </div>
 </div>
-
 <div><label for="form_obs" class="text-xs text-zinc-400 block mb-1">Observações do Evento</label><textarea maxlength="2000" id="form_obs" rows="3" class="w-full p-3 bg-zinc-950 border border-zinc-700 rounded-xl text-sm uppercase" placeholder="COLOQUE AQUI MAIS INFORMAÇÕES DO SEU EVENTO"></textarea></div>
 <p id="formErro" class="hidden text-sm text-red-400" role="alert"></p>
 <button id="btnEnviar" type="submit" class="w-full py-4 gold-btn rounded-xl uppercase tracking-widest shadow-xl transition"><i class="fa-solid fa-paper-plane mr-2"></i>Enviar Pedido de Orçamento</button>
@@ -86,7 +83,6 @@ document.getElementById('form_data').addEventListener('input',e=>{let v=e.target
 document.getElementById('form_horario').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+':'+v.slice(2);e.target.value=v;saveDraft();});
 function dataValida(v){if(!v)return true;const m=v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return false;const d=Number(m[1]),mo=Number(m[2]),y=Number(m[3]),dt=new Date(y,mo-1,d);return dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d;}
 function horaValida(v){if(!v)return true;const m=v.match(/^(\d{2}):(\d{2})$/);return !!m&&Number(m[1])<=23&&Number(m[2])<=59;}
-
 function formatarOrigemTexto(){
   const origem=document.getElementById('form_origem').value.trim().toUpperCase();
   const indicacao=document.getElementById('form_indicacao').value.trim().toUpperCase();
@@ -95,14 +91,12 @@ function formatarOrigemTexto(){
   if(origem) return `COMO SOUBE: ${origem}`;
   return `INDICAÇÃO: ${indicacao}`;
 }
-
 function montarObservacoesCompletas(){
   const origemTxt=formatarOrigemTexto();
   const obsTxt=document.getElementById('form_obs').value.trim().toUpperCase();
   if(origemTxt && obsTxt) return `${origemTxt}\n\n${obsTxt}`;
   return origemTxt || obsTxt;
 }
-
 function montarMensagemWhatsApp(){
   const d=readForm();
   const origemTxt=formatarOrigemTexto();
@@ -119,7 +113,6 @@ function montarMensagemWhatsApp(){
     'Observações: '+(d.form_obs.trim()||'Nenhuma')
   ].join('\n');
 }
-
 function abrirWhatsApp(){window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(montarMensagemWhatsApp()),'_blank','noopener,noreferrer');}
 resultadoWhatsApp.addEventListener('click',abrirWhatsApp);
 function mostrarFalhaEnvio(){form.classList.add('hidden');document.getElementById('resultadoIcone').className='w-16 h-16 bg-amber-500/20 border border-amber-500/40 rounded-full flex items-center justify-center mx-auto text-amber-400 text-2xl';document.getElementById('resultadoIcone').innerHTML='<i class="fa-solid fa-triangle-exclamation"></i>';document.getElementById('resultadoTitulo').textContent='Finalize seu pedido pelo WhatsApp';document.getElementById('resultadoTexto').textContent='Não conseguimos confirmar o envio do seu pedido pelo formulário. Para garantir que ele chegue até nós, toque no botão abaixo. Seus dados já estarão preenchidos no WhatsApp; é só tocar em Enviar.';resultadoWhatsApp.classList.remove('hidden');document.getElementById('formResultado').classList.remove('hidden');}
